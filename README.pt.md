@@ -32,6 +32,8 @@ Versão em inglês: [README.md](README.md)
 - `docs/postos-sample.csv` é uma exportação de exemplo dos dados da DGEG, usada na análise.
 
 ## Versão web
+Online: <https://mcampilho.github.io/atestar/> (funciona no computador em horizontal e no telemóvel em vertical; pode ser instalada como app).
+
 `web/` é a mesma app em HTML/CSS/JavaScript simples (sem passo de compilação, sem servidor próprio):
 chama a API da DGEG diretamente a partir do navegador (a API permite-o), guarda a cache e as definições no
 navegador e funciona sem rede com os dados guardados. O ecrã adapta-se: num computador ou tablet em

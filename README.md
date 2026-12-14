@@ -32,6 +32,8 @@ Portuguese version: [README.pt.md](README.pt.md)
 - `docs/postos-sample.csv` is a sample export of the DGEG data, used for analysis.
 
 ## Web version
+Online: <https://mcampilho.github.io/atestar/> (works on desktop in landscape and on phones in portrait; installable as an app).
+
 `web/` is the same app as plain HTML/CSS/JavaScript (no build step, no server of its own): it calls the
 DGEG API straight from the browser (the API allows it), keeps its cache and settings in the browser and
 works offline with the saved data. The layout adapts: on a computer or tablet in landscape the list and the
