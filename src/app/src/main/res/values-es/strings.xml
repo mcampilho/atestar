@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bomba</string>
+    <string name="app_name">Atestar</string>
     <string name="tab_list">Gasolineras</string>
     <string name="tab_settings">Ajustes</string>
     <string name="sort_nearest">Más cercano</string>
@@ -80,6 +80,10 @@
     <string name="detail_services">Servicios</string>
     <string name="detail_payments">Medios de pago</string>
     <string name="detail_no_app">No se encontró ninguna app de navegación.</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_change">Cambiar idioma</string>
+    <string name="settings_language_system">Sigue el idioma del sistema.</string>
 </resources>
+
 
 

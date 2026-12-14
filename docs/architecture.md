@@ -1,4 +1,4 @@
-# Bomba - architecture plan (for approval)
+# Atestar - architecture plan (for approval)
 
 ## Stack
 Kotlin, Jetpack Compose (Material 3), single-module Gradle (Kotlin DSL, version catalog), min SDK 26,
@@ -29,7 +29,7 @@ DI: manual (a small `AppContainer`), no Hilt/Koin. Tests: JUnit5/kotlin.test, Ro
   Portugal bounding box incl. Madeira and Azores).
 - Licence: free reuse, must name DGEG as source and show the last-update date -> shown in UI.
 
-## Layers (package `pt.mcampilho.bomba`, to confirm)
+## Layers (package `pt.mcampilho.atestar`, to confirm)
 ```
 data/remote   DgegApi (OkHttp), dto (@Serializable), PriceParser ("1,639 €" -> 1639 milli-EUR)
 data/local    Room: StationEntity, PriceEntity, StationDetailEntity, MetaEntity; DAOs

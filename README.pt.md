@@ -1,4 +1,4 @@
-# Bomba
+# Atestar
 
 App Android leve e sem publicidade com preços de combustíveis ao vivo para Portugal: mapa,
 geolocalização e os postos mais próximos, mais baratos e mais económicos (preço + custo da
@@ -43,6 +43,9 @@ Room e repositório (refresh no máximo 1x/hora, troca atómica) feitos; o DAO R
 teste no dispositivo. Os ecrãs Postos e Definições (combustível, ordenação, raio, marcas, carro, descontos, local;
 en/pt/es) funcionam no emulador (capturas em `docs/images/`). O separador de mapa OpenStreetMap (bolhas de preço com cores, toque para ver o cartão) e a folha de
 detalhe do posto (horário com "aberto agora", serviços, pagamentos, navegar) também já funcionam.
+Feitos ainda: ícone, ligação à definição de língua por app (Android 13+) e build de lançamento com R8
+testada (cerca de 1,7 MB sem assinar). A app chama-se **Atestar** (a pasta do repositório continua `bomba`).
+
 
 
 

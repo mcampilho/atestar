@@ -1,4 +1,4 @@
-# Bomba
+# Atestar
 
 Light, ad-free Android app with live fuel prices for Portugal: map, geolocation, and the
 nearest, cheapest and most economical stations (price + cost of getting there).
@@ -41,6 +41,9 @@ Room cache and repository (refresh at most once per hour, atomic swap) are done;
 itself still needs an on-device test. The Stations list and Settings screens (fuel, sort, radius, brands, car, discounts, place; en/pt/es)
 are working on the emulator (screenshots in `docs/images/`). The OpenStreetMap tab (colour-coded price bubbles, tap for a card) and the station detail sheet
 (opening hours with "open now", services, payments, navigation intent) are working too.
+Also done: launcher icon, in-app link to the per-app language setting (Android 13+), and a tested R8
+release build (about 1.7 MB unsigned). The app is called **Atestar** (the repository folder is still `bomba`).
+
 
 
 

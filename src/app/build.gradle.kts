@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "pt.mcampilho.bomba"
+    namespace = "pt.mcampilho.atestar"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
-        applicationId = "pt.mcampilho.bomba"
+        applicationId = "pt.mcampilho.atestar"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -21,7 +21,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 
@@ -52,6 +52,7 @@ dependencies {
     testImplementation(libs.kotlin.test)
     testImplementation(libs.kotlinx.coroutines.test)
 }
+
 
 
 

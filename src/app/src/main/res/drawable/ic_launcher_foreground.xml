@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Fuel pump: body, base, display window and hose. Kept inside the 66dp safe zone. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,28 H60 A4,4 0 0 1 64,32 V76 H36 V32 A4,4 0 0 1 40,28 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,76 H68 V81 H32 Z" />
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M41,35 H59 V47 H41 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M64,42 H70 Q75,42 75,47 V64 Q75,69 79,69 Q82,69 82,65 V50 L77,43" />
+</vector>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bomba</string>
+    <string name="app_name">Atestar</string>
     <string name="tab_list">Postos</string>
     <string name="tab_settings">Definições</string>
     <string name="sort_nearest">Mais próximo</string>
@@ -80,6 +80,10 @@
     <string name="detail_services">Serviços</string>
     <string name="detail_payments">Meios de pagamento</string>
     <string name="detail_no_app">Nenhuma app de navegação encontrada.</string>
+    <string name="settings_language">Língua</string>
+    <string name="settings_language_change">Mudar língua</string>
+    <string name="settings_language_system">Segue a língua do sistema.</string>
 </resources>
+
 
 

@@ -1,4 +1,4 @@
-# Bomba - interface design
+# Atestar - interface design
 
 Reference: PortuGAS (iOS), https://portugas.app/#como-funciona (read on 2026-12-14).
 We follow its essentials; we do not copy its branding, texts or assets.
@@ -16,8 +16,8 @@ We follow its essentials; we do not copy its branding, texts or assets.
 - Station detail: open now, opening hours, payment methods, services, directions (navigation).
 - Dark mode, widgets (native iOS). Community price photos (v2.0, needs a server: out of scope).
 
-## What Bomba takes
-| Feature | Bomba |
+## What Atestar takes
+| Feature | Atestar |
 |---|---|
 | Fuel chips on top | Yes (gasoline 95/98, diesel, GPL, GNC/GNL), remembers last choice |
 | Price cards: price, name, place, distance, age | Yes |

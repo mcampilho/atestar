@@ -1,4 +1,4 @@
-# Bomba - project notes
+# Atestar - project notes
 
 Android app (Kotlin + Jetpack Compose) with Portuguese fuel prices. Base language: English;
 then pt, es. Reply to the user in European Portuguese.
