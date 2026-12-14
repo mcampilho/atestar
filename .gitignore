@@ -1,0 +1,26 @@
+# Build outputs and experiments
+builds/
+build/
+.gradle/
+.kotlin/
+out/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Local config and secrets
+local.properties
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Raw data samples are kept (docs/postos-sample.csv); downloaded dumps are not
+data-cache/
