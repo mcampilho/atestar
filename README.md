@@ -31,6 +31,21 @@ Portuguese version: [README.pt.md](README.pt.md)
 - Interface ideas: inspired by the iOS app PortuGAS; no assets or texts were copied.
 - `docs/postos-sample.csv` is a sample export of the DGEG data, used for analysis.
 
+## Web version
+`web/` is the same app as plain HTML/CSS/JavaScript (no build step, no server of its own): it calls the
+DGEG API straight from the browser (the API allows it), keeps its cache and settings in the browser and
+works offline with the saved data. The layout adapts: on a computer or tablet in landscape the list and the
+map sit side by side (settings in a side drawer); on a phone in portrait there are three tabs (Stations,
+Map, Settings). English, Portuguese and Spanish, texts generated from the Android `strings.xml`
+(`python3 web/tools/xml2i18n.py`). It can be installed as an app (PWA) when served over https.
+
+Try it locally (location works on `localhost`; elsewhere it needs https):
+```
+python3 -m http.server 8080 --directory web
+```
+then open <http://localhost:8080>. Tests (Node 20+, no dependencies): `node --test tests/web`.
+Map: [Leaflet](https://leafletjs.com) (BSD-2-Clause, vendored in `web/vendor/leaflet`) with OpenStreetMap tiles.
+
 ## Documentation
 - [docs/design.md](docs/design.md) - interface design
 - [docs/architecture.md](docs/architecture.md) - layers, cache, "most economical" formula
@@ -46,7 +61,8 @@ on-device test yet. A release build (R8) is about 1.7 MB unsigned; signing keys 
 
 ## Layout
 - `src/` - Gradle project (Kotlin, Jetpack Compose)
-- `tests/` - unit tests
+- `web/` - web version (HTML/CSS/JavaScript)
+- `tests/` - unit tests (`unit`, `android`, `web`)
 - `docs/` - design, architecture, images, data sample
 - `builds/` - build outputs (git-ignored)
 

@@ -31,6 +31,22 @@ Versão em inglês: [README.md](README.md)
 - Ideias de interface: inspirada na app iOS PortuGAS; não foram copiados recursos nem textos.
 - `docs/postos-sample.csv` é uma exportação de exemplo dos dados da DGEG, usada na análise.
 
+## Versão web
+`web/` é a mesma app em HTML/CSS/JavaScript simples (sem passo de compilação, sem servidor próprio):
+chama a API da DGEG diretamente a partir do navegador (a API permite-o), guarda a cache e as definições no
+navegador e funciona sem rede com os dados guardados. O ecrã adapta-se: num computador ou tablet em
+horizontal a lista e o mapa ficam lado a lado (definições numa gaveta lateral); num telemóvel em vertical
+há três separadores (Postos, Mapa, Definições). Inglês, português e espanhol, com os textos gerados a
+partir do `strings.xml` do Android (`python3 web/tools/xml2i18n.py`). Pode ser instalada como app (PWA)
+quando servida por https.
+
+Para experimentar localmente (a localização funciona em `localhost`; noutros sítios precisa de https):
+```
+python3 -m http.server 8080 --directory web
+```
+e abrir <http://localhost:8080>. Testes (Node 20+, sem dependências): `node --test tests/web`.
+Mapa: [Leaflet](https://leafletjs.com) (BSD-2-Clause, incluído em `web/vendor/leaflet`) com mosaicos do OpenStreetMap.
+
 ## Documentação
 - [docs/design.md](docs/design.md) - desenho da interface (em inglês)
 - [docs/architecture.md](docs/architecture.md) - camadas, cache, fórmula do "mais económico" (em inglês)
@@ -47,7 +63,8 @@ fazem parte do repositório.
 
 ## Estrutura
 - `src/` - projeto Gradle (Kotlin, Jetpack Compose)
-- `tests/` - testes unitários
+- `web/` - versão web (HTML/CSS/JavaScript)
+- `tests/` - testes (`unit`, `android`, `web`)
 - `docs/` - design, arquitetura, imagens, amostra de dados
 - `builds/` - saídas de compilação (ignorada pelo git)
 
