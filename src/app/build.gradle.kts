@@ -15,6 +15,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -29,7 +30,8 @@ android {
 
     sourceSets {
         // All tests live in the project-level tests/ folder (outside src/).
-        getByName("test") { kotlin.directories.add("../../tests") }
+        getByName("test") { kotlin.directories.add("../../tests/unit") }
+        getByName("androidTest") { kotlin.directories.add("../../tests/android") }
     }
 }
 
@@ -51,6 +53,11 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.kotlin.test)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 }
 
 

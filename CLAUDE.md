@@ -12,4 +12,4 @@ then pt, es. Reply to the user in European Portuguese.
   never run freshly built executables from `%TEMP%` (Bitdefender).
 - No `git init`, commit or push without explicit approval. Build outputs go to `builds/`.
 
-- Build/test: set JAVA_HOME (scoop temurin21-jdk) and ANDROID_HOME (scoop android-clt), then `cd src; .\gradlew.bat :app:testDebugUnitTest`. Tests live in `tests/`. compileSdk 37.2 (needed by current Compose).
+- Build/test: set JAVA_HOME (scoop temurin21-jdk) and ANDROID_HOME (scoop android-clt), then `cd src; .\gradlew.bat :app:testDebugUnitTest`. Tests live in `tests/unit` (JVM) and `tests/android` (Room DAO, needs emulator: `.\gradlew.bat :app:connectedDebugAndroidTest`). compileSdk 37.2 (needed by current Compose).
