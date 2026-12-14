@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -93,6 +94,7 @@ private fun MyLocationIcon(color: Color) {
 fun MapScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
+    val resources = LocalResources.current
     val density = context.resources.displayMetrics.density
     val overlay = remember { PriceOverlay(density) }
     var selected by remember { mutableStateOf<Int?>(null) }
@@ -129,8 +131,8 @@ fun MapScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) 
         onDispose { lifecycle.removeObserver(observer); map.onDetach() }
     }
 
-    fun centreOn(lat: Double, lon: Double) {
-        map.controller.setZoom(12.0)
+    fun centreOn(lat: Double, lon: Double, zoom: Double = 12.0) {
+        map.controller.setZoom(zoom)
         map.controller.setCenter(GeoPoint(lat, lon))
     }
     LaunchedEffect(state.origin) {
@@ -147,8 +149,15 @@ fun MapScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) 
         scope.launch {
             val fix = vm.locateMe()
             locating = false
-            if (fix != null) centreOn(fix.lat, fix.lon)
-            else Toast.makeText(context, R.string.map_location_unavailable, Toast.LENGTH_LONG).show()
+            when {
+                fix == null -> Toast.makeText(context, R.string.map_location_unavailable, Toast.LENGTH_LONG).show()
+                fix.isPrecise -> centreOn(fix.location.lat, fix.location.lon, zoom = 14.0)
+                // Only a city-level guess (e.g. no GPS indoors): do not move the map to a wrong place.
+                else -> Toast.makeText(
+                    context, resources.getString(R.string.map_location_coarse, String.format(locale, "%.0f", fix.accuracyM / 1000f)),
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
         }
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {

@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import pt.mcampilho.atestar.AppContainer
+import pt.mcampilho.atestar.data.location.Fix
 import pt.mcampilho.atestar.data.prefs.Settings
 import pt.mcampilho.atestar.data.repo.RefreshState
 import pt.mcampilho.atestar.domain.FuelPrice
@@ -96,14 +97,14 @@ class MainViewModel(private val c: AppContainer) : ViewModel() {
 
     fun refreshLocation() {
         viewModelScope.launch {
-            // Show the last known position at once, then refine it with a fresh GPS fix.
+            // Show the last known position at once, then replace it with a fresh precise one when there is one.
             c.location.current()?.let { gps.value = it }
-            c.location.current(forceFresh = true)?.let { gps.value = it }
+            c.location.locateNow()?.takeIf { it.isPrecise }?.let { gps.value = it.location }
         }
     }
 
-    /** Gets a fresh GPS fix for the "centre on me" button; also updates the ranking origin. Null if unavailable. */
-    suspend fun locateMe(): Location? = c.location.current(forceFresh = true)?.also { gps.value = it }
+    /** Fresh position for the "centre on me" button (null if none). A precise one also becomes the ranking origin. */
+    suspend fun locateMe(): Fix? = c.location.locateNow()?.also { if (it.isPrecise) gps.value = it.location }
 
     fun openDetail(stationId: Int) {
         val station = latest.stations.firstOrNull { it.id == stationId } ?: return

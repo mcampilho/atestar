@@ -60,6 +60,7 @@
     <string name="tab_map">Mapa</string>
     <string name="map_recenter">Centrar em mim</string>
     <string name="map_location_unavailable">Não foi possível obter a sua localização. Verifique se a localização está ativada.</string>
+    <string name="map_location_coarse">Só há uma posição aproximada (cerca de %1$s km). Vá para o exterior para obter GPS e tente de novo.</string>
     <string name="osm_attribution">© Contribuidores do OpenStreetMap</string>
     <string name="action_details">Detalhes</string>
     <string name="action_navigate">Navegar</string>

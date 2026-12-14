@@ -40,12 +40,6 @@ class PriceOverlay(density: Float) : Overlay() {
     override fun draw(canvas: Canvas, mapView: MapView, shadow: Boolean) {
         if (shadow) return
         val proj = mapView.projection
-        origin?.let {
-            proj.toPixels(it, pt)
-            dot.color = Color.argb(60, 33, 150, 243); canvas.drawCircle(pt.x.toFloat(), pt.y.toFloat(), 18f * d, dot)
-            dot.color = Color.rgb(33, 150, 243); canvas.drawCircle(pt.x.toFloat(), pt.y.toFloat(), 7f * d, dot)
-            canvas.drawCircle(pt.x.toFloat(), pt.y.toFloat(), 7f * d, stroke)
-        }
         drawn.clear()
         val w = mapView.width.toFloat()
         val h = mapView.height.toFloat()
@@ -67,6 +61,15 @@ class PriceOverlay(density: Float) : Overlay() {
             canvas.drawRoundRect(rect, 8 * d, 8 * d, stroke)
             canvas.drawText(pin.label, x, rect.centerY() + text.textSize / 3, text)
             drawn += pin.id to rect
+        }
+        // "You are here" last, so the price bubbles never hide it.
+        origin?.let {
+            proj.toPixels(it, pt)
+            val x = pt.x.toFloat()
+            val y = pt.y.toFloat()
+            dot.color = Color.argb(70, 33, 150, 243); canvas.drawCircle(x, y, 22f * d, dot)
+            dot.color = Color.rgb(33, 150, 243); canvas.drawCircle(x, y, 9f * d, dot)
+            canvas.drawCircle(x, y, 9f * d, stroke)
         }
     }
 
