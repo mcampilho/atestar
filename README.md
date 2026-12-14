@@ -43,7 +43,7 @@ Try it locally (location works on `localhost`; elsewhere it needs https):
 ```
 python3 -m http.server 8080 --directory web
 ```
-then open <http://localhost:8080>. Tests (Node 20+, no dependencies): `node --test tests/web`.
+then open <http://localhost:8080>. Tests (Node 22+, no dependencies): `node --test "tests/web/*.test.mjs"`.
 Map: [Leaflet](https://leafletjs.com) (BSD-2-Clause, vendored in `web/vendor/leaflet`) with OpenStreetMap tiles.
 
 ## Documentation

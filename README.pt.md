@@ -44,7 +44,7 @@ Para experimentar localmente (a localização funciona em `localhost`; noutros s
 ```
 python3 -m http.server 8080 --directory web
 ```
-e abrir <http://localhost:8080>. Testes (Node 20+, sem dependências): `node --test tests/web`.
+e abrir <http://localhost:8080>. Testes (Node 22+, sem dependências): `node --test "tests/web/*.test.mjs"`.
 Mapa: [Leaflet](https://leafletjs.com) (BSD-2-Clause, incluído em `web/vendor/leaflet`) com mosaicos do OpenStreetMap.
 
 ## Documentação
