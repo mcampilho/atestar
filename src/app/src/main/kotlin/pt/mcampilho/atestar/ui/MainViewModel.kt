@@ -95,8 +95,15 @@ class MainViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     fun refreshLocation() {
-        viewModelScope.launch { c.location.current()?.let { gps.value = it } }
+        viewModelScope.launch {
+            // Show the last known position at once, then refine it with a fresh GPS fix.
+            c.location.current()?.let { gps.value = it }
+            c.location.current(forceFresh = true)?.let { gps.value = it }
+        }
     }
+
+    /** Gets a fresh GPS fix for the "centre on me" button; also updates the ranking origin. Null if unavailable. */
+    suspend fun locateMe(): Location? = c.location.current(forceFresh = true)?.also { gps.value = it }
 
     fun openDetail(stationId: Int) {
         val station = latest.stations.firstOrNull { it.id == stationId } ?: return

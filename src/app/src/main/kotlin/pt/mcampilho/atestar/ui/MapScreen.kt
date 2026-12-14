@@ -1,20 +1,35 @@
 package pt.mcampilho.atestar.ui
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.launch
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -53,6 +68,24 @@ fun openNavigation(context: Context, station: Station) {
         context.startActivity(Intent(Intent.ACTION_VIEW, uri))
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(context, R.string.detail_no_app, Toast.LENGTH_SHORT).show()
+    }
+}
+
+/** The usual "my location" symbol: a small filled circle inside a ring, with four ticks (like a sun). */
+@Composable
+private fun MyLocationIcon(color: Color) {
+    Canvas(Modifier.size(24.dp)) {
+        val c = center
+        val unit = size.minDimension / 24f
+        val stroke = 2f * unit
+        drawCircle(color, radius = 3.5f * unit, center = c)
+        drawCircle(color, radius = 7f * unit, center = c, style = Stroke(width = stroke))
+        for ((dx, dy) in listOf(0f to -1f, 1f to 0f, 0f to 1f, -1f to 0f)) {
+            drawLine(
+                color, Offset(c.x + dx * 9.5f * unit, c.y + dy * 9.5f * unit),
+                Offset(c.x + dx * 12f * unit, c.y + dy * 12f * unit), strokeWidth = stroke, cap = StrokeCap.Round,
+            )
+        }
     }
 }
 
@@ -96,14 +129,31 @@ fun MapScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) 
         onDispose { lifecycle.removeObserver(observer); map.onDetach() }
     }
 
-    fun recentre() {
-        state.origin?.let {
-            map.controller.setZoom(12.0)
-            map.controller.setCenter(GeoPoint(it.lat, it.lon))
-        }
+    fun centreOn(lat: Double, lon: Double) {
+        map.controller.setZoom(12.0)
+        map.controller.setCenter(GeoPoint(lat, lon))
     }
     LaunchedEffect(state.origin) {
-        if (!centered && state.origin != null) { recentre(); centered = true }
+        val o = state.origin
+        if (!centered && o != null) { centreOn(o.lat, o.lon); centered = true }
+    }
+
+    // "Centre on me": asks for a fresh fix (the stored one can be old), and for the permission if missing.
+    val scope = rememberCoroutineScope()
+    var locating by remember { mutableStateOf(false) }
+    fun locateAndCentre() {
+        if (locating) return
+        locating = true
+        scope.launch {
+            val fix = vm.locateMe()
+            locating = false
+            if (fix != null) centreOn(fix.lat, fix.lon)
+            else Toast.makeText(context, R.string.map_location_unavailable, Toast.LENGTH_LONG).show()
+        }
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (vm.hasLocationPermission()) locateAndCentre()
+        else Toast.makeText(context, R.string.map_location_unavailable, Toast.LENGTH_LONG).show()
     }
 
     val min = state.items.minOfOrNull { it.priceMilli } ?: 0
@@ -141,10 +191,25 @@ fun MapScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) 
                     )
                 }
             }
-            if (state.origin != null) {
-                Surface(shape = MaterialTheme.shapes.medium, tonalElevation = 2.dp, modifier = Modifier.padding(top = 4.dp)) {
-                    TextButton(onClick = ::recentre) { Text(stringResource(R.string.map_recenter)) }
-                }
+        }
+
+        val recentreLabel = stringResource(R.string.map_recenter)
+        Surface(
+            onClick = {
+                if (vm.hasLocationPermission()) locateAndCentre()
+                else permission.launch(arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+            },
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 3.dp,
+            shadowElevation = 4.dp,
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 64.dp, end = 8.dp).size(48.dp)
+                .semantics { contentDescription = recentreLabel },
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                if (locating) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                else MyLocationIcon(MaterialTheme.colorScheme.primary)
             }
         }
 

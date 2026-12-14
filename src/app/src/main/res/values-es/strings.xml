@@ -59,6 +59,7 @@
     <string name="sort_economical_short">Económico</string>
     <string name="tab_map">Mapa</string>
     <string name="map_recenter">Centrar en mí</string>
+    <string name="map_location_unavailable">No se pudo obtener tu ubicación. Comprueba que la ubicación esté activada.</string>
     <string name="osm_attribution">© Colaboradores de OpenStreetMap</string>
     <string name="action_details">Detalles</string>
     <string name="action_navigate">Navegar</string>
