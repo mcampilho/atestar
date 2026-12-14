@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -40,7 +41,7 @@ private fun hoursText(raw: String?): String = when (val h = OpeningHours.parse(r
 @Composable
 fun DetailSheet(ui: DetailUi, state: UiState, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val st = ui.station
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(

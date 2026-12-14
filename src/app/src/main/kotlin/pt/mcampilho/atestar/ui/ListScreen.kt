@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -56,7 +57,7 @@ private val RADII = listOf(5, 10, 25, 50, 100)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) {
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     val s = state.settings
     var showBrands by remember { mutableStateOf(false) }
     var showRadius by remember { mutableStateOf(false) }

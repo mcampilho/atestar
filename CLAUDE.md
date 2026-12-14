@@ -8,7 +8,7 @@ then pt, es. Reply to the user in European Portuguese.
 - Data: DGEG API, sample in `docs/postos-sample.csv`. Show DGEG as source + last update date.
 - No UI literals in code: string resources en/pt/es (a test checks keys match).
 - Keep README.md and README.pt.md in sync.
-- Environment (Windows): tools via Scoop (`C:\Users\Miguel\scoop`); `python3`, not `python`;
+- Environment (Windows): tools via Scoop (default location); `python3`, not `python`;
   never run freshly built executables from `%TEMP%` (Bitdefender).
 - No `git init`, commit or push without explicit approval. Build outputs go to `builds/`.
 

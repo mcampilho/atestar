@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,6 +39,7 @@ import java.util.Locale
 fun SettingsScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modifier) {
     val s = state.settings
     val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
     var showPlace by remember { mutableStateOf(false) }
     var showDiscount by remember { mutableStateOf(false) }
     Column(
@@ -59,7 +61,7 @@ fun SettingsScreen(state: UiState, vm: MainViewModel, modifier: Modifier = Modif
         s.discountMilliByBrand.toSortedMap().forEach { (brand, milli) ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    stringResource(R.string.settings_discount_item, brand, String.format(Locale.getDefault(), "%.1f", milli / 10.0)),
+                    stringResource(R.string.settings_discount_item, brand, String.format(locale, "%.1f", milli / 10.0)),
                     Modifier.padding(top = 12.dp),
                 )
                 TextButton(onClick = { vm.update { it.copy(discountMilliByBrand = it.discountMilliByBrand - brand) } }) {
